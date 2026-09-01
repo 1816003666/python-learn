@@ -31,7 +31,7 @@
 
 ## 3. 关闭邮箱验证
 
-因为前端是用"用户名 + 密码"，内部把 username 映射成 `<username>@python-learn.local` 这个假邮箱，没法真去收验证邮件。所以要关掉：
+因为前端是用"用户名 + 密码"，内部把 username 映射成 `<username>@pzh-python-learn.com` 这个假邮箱，没法真去收验证邮件。所以要关掉：
 
 1. 左侧 **Authentication** → **Providers**（在 Sign In / Up 那一栏）
 2. 找到 **Email** 这一项展开
@@ -109,6 +109,9 @@ pnpm dev
 
 **Q：注册时报 "Email signups are disabled"**
 A：去 Authentication → Providers → Email，把 "Enable Email provider" 打开。
+
+**Q：注册时报 "Email address 'xxx@pzh-python-learn.com' is invalid" / "is not a valid email"**
+A：极少数情况下 GoTrue 会严格校验。最简单的修法：在 Supabase → Authentication → Providers → Email 里关掉 "Confirm email" 后再加回，或者干脆把前端 `src/lib/users.ts` 里的 `EMAIL_DOMAIN` 换成 `gmail.com` / `qq.com` 这类有 MX 的真实域名（不会真的发邮件，因为我们关了 Confirm email）。
 
 **Q：登录时报 "Invalid login credentials"**
 A：要么用户名错了，要么密码错了。注意：用户名不区分大小写映射为 email，但显示的用户名保留原大小写。

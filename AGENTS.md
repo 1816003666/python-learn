@@ -10,7 +10,7 @@
 - **路由**：react-router-dom
 - **Markdown 渲染**：react-markdown
 - **Python 运行时**：Pyodide (WebAssembly)，纯前端无后端
-- **用户认证**：Supabase Auth（前端展示为"用户名 + 密码"，内部映射为 `<username>@python-learn.local`）
+- **用户认证**：Supabase Auth（前端展示为"用户名 + 密码"，内部映射为 `<username>@pzh-python-learn.com`）
 - **云端数据库**：Supabase（PostgreSQL）—— 三张表：`profiles` / `lesson_completions` / `user_stats`，全部 RLS 隔离
 - **代码检查**：Oxlint
 - **包管理器**：pnpm
@@ -183,7 +183,7 @@
 
 ### 用户名 → Email 映射
 - 前端展示"用户名 + 密码"
-- 内部：`<sanitized-username>@python-learn.local`（Supabase Auth 要求 email）
+- 内部：`<sanitized-username>@pzh-python-learn.com`（Supabase Auth 要求 email）
 - **必须**在 Supabase 控制台关闭 "Confirm email"，否则注册会卡在验证
 
 ## 用户偏好与长期约束

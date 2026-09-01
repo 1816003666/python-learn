@@ -1,6 +1,8 @@
 // 用户认证 —— 基于 Supabase Auth
 // 前端用 "用户名 + 密码"，内部映射为 Supabase email：
-//   <sanitized-username>@python-learn.local
+//   <sanitized-username>@pzh-python-learn.com
+// 注意：必须用合法 TLD（不能是 .local / .test / .example 等保留域），
+// GoTrue 会对 email 做 RFC 5321 sanity check。
 // 项目根目录的 supabase/schema.sql 已经建好 profiles / lesson_completions / user_stats。
 
 import { supabase, isSupabaseConfigured } from "./supabase";
@@ -14,8 +16,9 @@ export interface AuthUser {
 }
 
 // 用一个固定的内部域名把 username 转换成合法 email。
+// 必须是 IANA 注册过 TLD 的真域名（pzh-python-learn.com）。
 // username 规则：2-20 字符，字母/数字/下划线/中文/连字符
-const EMAIL_DOMAIN = "python-learn.local";
+const EMAIL_DOMAIN = "pzh-python-learn.com";
 
 function sanitizeUsernameForEmail(username: string): string {
   // Supabase email 限制：小写字母、数字、@符号前后；这里只允许 [a-z0-9._-]
