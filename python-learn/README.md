@@ -9,7 +9,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](./LICENSE)
 [![CI](https://img.shields.io/github/actions/workflow/status/1816003666/python-learn/ci.yml?style=for-the-badge&label=CI)](https://github.com/1816003666/python-learn/actions)
 
-[English](./README.en.md) · [简体中文](./README.md)
+[简体中文](./README.md)
 
 </div>
 
