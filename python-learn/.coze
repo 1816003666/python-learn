@@ -1,0 +1,17 @@
+[project]
+sub_id = "6c8ba862"
+name = "python-learn"
+project_type = "web"
+entrypoint = "index.html"
+
+[dev]
+build = ["bash", "scripts/preview-build.sh"]
+run = ["bash", "scripts/preview-run.sh"]
+
+[deploy]
+build = ["bash", "scripts/build.sh"]
+run = ["bash", "scripts/run.sh"]
+
+[deploy.profile]
+kind = "service"
+flavor = "web"

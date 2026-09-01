@@ -1,0 +1,164 @@
+/* ============================================================
+   global.css — 基础重置与全局排版
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-regular);
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: var(--ground);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--info);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* 一致性滚动条 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--r-pill);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* 焦点可见性（无障碍） */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 通用容器 */
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 var(--sp-5);
+}
+
+/* 屏幕阅读器专用 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* markdown 讲解区排版 */
+.markdown {
+  color: var(--ink);
+  font-size: var(--fs-base);
+  line-height: 1.75;
+}
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  line-height: 1.3;
+  font-weight: var(--fw-semibold);
+  margin: var(--sp-5) 0 var(--sp-3);
+}
+.markdown h2 {
+  font-size: var(--fs-lg);
+}
+.markdown h3 {
+  font-size: var(--fs-md);
+}
+.markdown p {
+  margin: var(--sp-3) 0;
+  max-width: var(--measure);
+}
+.markdown ul,
+.markdown ol {
+  margin: var(--sp-3) 0;
+  padding-left: var(--sp-5);
+}
+.markdown li {
+  margin: var(--sp-2) 0;
+}
+.markdown code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  padding: 0.12em 0.4em;
+  border-radius: 6px;
+}
+.markdown pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--sp-4);
+  overflow: auto;
+  font-size: var(--fs-sm);
+}
+.markdown pre code {
+  background: none;
+  color: var(--code-ink);
+  padding: 0;
+}
+.markdown strong {
+  font-weight: var(--fw-semibold);
+}
+.markdown blockquote {
+  margin: var(--sp-4) 0;
+  padding: var(--sp-3) var(--sp-4);
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  color: var(--ink);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --fs-display: 2.1rem;
+    --fs-2xl: 1.75rem;
+  }
+  .container {
+    padding: 0 var(--sp-4);
+  }
+}

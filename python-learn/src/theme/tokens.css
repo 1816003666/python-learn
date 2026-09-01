@@ -1,0 +1,57 @@
+/* ============================================================
+   tokens.css — 共享设计令牌（与主题无关）
+   视觉世界：陪伴式编程小屋 (Companion Coding Studio)
+   ============================================================ */
+
+:root {
+  /* 字体 */
+  --font-ui: "Plus Jakarta Sans", system-ui, -apple-system, "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo,
+    Consolas, monospace;
+
+  /* 字号（产品 UI 用固定 rem，不流体缩放） */
+  --fs-xs: 0.75rem;   /* 12 */
+  --fs-sm: 0.875rem;  /* 14 */
+  --fs-base: 1rem;    /* 16 */
+  --fs-md: 1.125rem;  /* 18 */
+  --fs-lg: 1.375rem;  /* 22 */
+  --fs-xl: 1.75rem;   /* 28 */
+  --fs-2xl: 2.25rem;  /* 36 */
+  --fs-display: 3rem; /* 48 首页主标题 */
+
+  /* 字重 */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* 间距（4px 基准） */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+
+  /* 圆角 */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 26px;
+  --r-pill: 999px;
+
+  /* 层级 */
+  --z-topbar: 50;
+  --z-dropdown: 80;
+
+  /* 动效（产品 UI：150–250ms 状态过渡） */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur: 220ms;
+
+  /* 内容行宽 */
+  --measure: 72ch;
+}
