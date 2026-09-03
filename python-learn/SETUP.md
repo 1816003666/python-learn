@@ -31,7 +31,7 @@
 
 ## 3. 关闭邮箱验证
 
-因为前端是用"用户名 + 密码"，内部把 username 映射成 `<username>@pzh-python-learn.com` 这个假邮箱，没法真去收验证邮件。所以要关掉：
+因为前端是用"用户名 + 密码"，内部把 username 映射成 `<username>@gmail.com` 这种 GoTrue 邮箱校验放行的公共域名，不会真发邮件（Confirm email 已关），但要关掉确认邮件这一步，否则 GoTrue 会真发验证邮件到我们合成的假地址：
 
 1. 左侧 **Authentication** → **Providers**（在 Sign In / Up 那一栏）
 2. 找到 **Email** 这一项展开
@@ -110,8 +110,8 @@ pnpm dev
 **Q：注册时报 "Email signups are disabled"**
 A：去 Authentication → Providers → Email，把 "Enable Email provider" 打开。
 
-**Q：注册时报 "Email address 'xxx@pzh-python-learn.com' is invalid" / "is not a valid email"**
-A：极少数情况下 GoTrue 会严格校验。最简单的修法：在 Supabase → Authentication → Providers → Email 里关掉 "Confirm email" 后再加回，或者干脆把前端 `src/lib/users.ts` 里的 `EMAIL_DOMAIN` 换成 `gmail.com` / `qq.com` 这类有 MX 的真实域名（不会真的发邮件，因为我们关了 Confirm email）。
+**Q：注册时报 "Email address 'xxx@gmail.com' is invalid"**
+A：极少数情况下 GoTrue 也会拒这种公共域名（可能 IP 在黑名单）。修法：在 Supabase → Authentication → Providers → Email 里确认 "Confirm email" 仍然关闭；如果还不行，把 `src/lib/users.ts` 里的 `EMAIL_DOMAIN` 换成 `qq.com` / `outlook.com` / `163.com` 这类别的真实公共域名。
 
 **Q：登录时报 "Invalid login credentials"**
 A：要么用户名错了，要么密码错了。注意：用户名不区分大小写映射为 email，但显示的用户名保留原大小写。

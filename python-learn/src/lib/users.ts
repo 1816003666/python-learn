@@ -1,8 +1,12 @@
 // 用户认证 —— 基于 Supabase Auth
 // 前端用 "用户名 + 密码"，内部映射为 Supabase email：
-//   <sanitized-username>@pzh-python-learn.com
-// 注意：必须用合法 TLD（不能是 .local / .test / .example 等保留域），
-// GoTrue 会对 email 做 RFC 5321 sanity check。
+//   <sanitized-username>@gmail.com
+// 注：必须用 GoTrue 邮箱可达性校验放行的真实公共域名。Supabase 免费版
+// 默认会对 email 域名做 DNS 可达性检查（即使关了 Confirm email）。
+// 之前用的 .local / .app / 私有 .com 都会被拒，gmail / outlook / qq 等
+// 主流公共域名是稳的。我们**不会真的发邮件**（Confirm email 已关），
+// 这个 email 只用来过 GoTrue 的格式校验 + 唯一性约束。
+// 真正的用户名/档案存在 profiles.username 字段。
 // 项目根目录的 supabase/schema.sql 已经建好 profiles / lesson_completions / user_stats。
 
 import { supabase, isSupabaseConfigured } from "./supabase";
@@ -15,18 +19,27 @@ export interface AuthUser {
   lastLoginAt: number;
 }
 
-// 用一个固定的内部域名把 username 转换成合法 email。
-// 必须是 IANA 注册过 TLD 的真域名（pzh-python-learn.com）。
-// username 规则：2-20 字符，字母/数字/下划线/中文/连字符
-const EMAIL_DOMAIN = "pzh-python-learn.com";
+// 用一个 GoTrue 邮箱校验放行的公共域名把 username 转换成合法 email。
+// 实际不会真发邮件（Confirm email 关闭），但必须通过 GoTrue 的
+// 域名 DNS / 可达性校验。
+const EMAIL_DOMAIN = "gmail.com";
 
 function sanitizeUsernameForEmail(username: string): string {
-  // Supabase email 限制：小写字母、数字、@符号前后；这里只允许 [a-z0-9._-]
-  // 其它字符（如中文）做占位降级：保留原字符的 unicode-safe 形式
-  // 实际上 Supabase email 允许大部分字符，我们做最简化处理
-  const trimmed = username.trim().toLowerCase();
-  // 把空白和不合规字符替换为 _
-  return trimmed.replace(/[^a-z0-9._-]/g, "_");
+  // 把 username 拼成 email 的 local part，必须满足 GoTrue 的格式要求：
+  //   - 小写字母 a-z
+  //   - 数字 0-9
+  //   - 特殊字符：._%+-（但**不能**含连续的 .com/.io 等"看起来像域名"的子串，
+  //     会被 GoTrue 误判为多邮箱）
+  // 最稳的做法是**只保留** [a-z0-9]，其它一切（含 . _ - 中文 空白）都变 _
+  // 然后再把连续的 _ 压成单个 _，避免产生 ".."
+  // 这样 "1816003666_qq.com" → "1816003666_qq_com" → 拼成 "1816003666_qq_com@gmail.com" 合法
+  const cleaned = username
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "_")
+    .replace(/_+/g, "_")
+    .replace(/^_|_$/g, "");
+  return cleaned;
 }
 
 function usernameToEmail(username: string): string {
@@ -97,13 +110,20 @@ export async function registerUser(
     return { success: false, error: error.message };
   }
 
-  // 关闭邮箱验证后，signUp 应当立即返回 session；如果没有（项目设置变了），
-  // 让用户去登录。
+  // 关闭邮箱验证后，signUp 应当立即返回 session；
+  // 但新项目偶发：注册写入成功但 GoTrue 没生成 session。
+  // 这种情况下立即用相同账号 signIn 来拿 session，比让用户重新走登录流程更顺。
   if (!data.session) {
-    return {
-      success: false,
-      error: "注册成功但未自动登录，请检查 Supabase 是否关闭了邮箱验证",
-    };
+    const { data: signInData, error: signInErr } =
+      await supabase.auth.signInWithPassword({ email, password });
+    if (signInErr || !signInData.session) {
+      return {
+        success: false,
+        error:
+          "注册成功但未自动登录（请检查 Supabase 是否关闭了邮箱验证）。错误：" +
+          (signInErr?.message ?? "无 session"),
+      };
+    }
   }
 
   return { success: true };

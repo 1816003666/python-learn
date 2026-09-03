@@ -4,8 +4,8 @@
 
 **一个零基础也能上手的 Python 学习小站——打开网页就能写代码、点运行、看结果，无需安装任何环境。**
 
-<!-- 部署完成后把下面这行的 YOUR-PROJECT 替换成你的 Vercel 项目名 -->
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000?style=for-the-badge&logo=vercel)](https://python-learn-1816003666.vercel.app)
+<!-- 部署完成后把下面这行替换成你的 Vercel 域名（在 Vercel 项目 → Settings → Domains 找） -->
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000?style=for-the-badge&logo=vercel)](https://python-learn.vercel.app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](./LICENSE)
 [![CI](https://img.shields.io/github/actions/workflow/status/1816003666/python-learn/ci.yml?style=for-the-badge&label=CI)](https://github.com/1816003666/python-learn/actions)
 

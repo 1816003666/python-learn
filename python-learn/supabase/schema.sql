@@ -137,7 +137,7 @@ create trigger user_stats_touch
 -- ============================================================
 -- 跑完本脚本后请到 Authentication → Providers → Email：
 --   关闭 "Confirm email"（我们用 username + password，前端把 username
---   映射为 <username>@pzh-python-learn.com，不需要收验证邮件）
+--   映射为 <username>@gmail.com 这样的公共域名（不会真发邮件）
 --   这样注册后立即可用，不会卡在 "等待验证" 状态。
 --
 -- 然后把 Project URL 和 anon key 填到 .env：
