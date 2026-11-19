@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>随机一言</title>
+  <style>
+    body {
+      font-family: "Microsoft YaHei", sans-serif;
+      max-width: 500px;
+      margin: 80px auto;
+      text-align: center;
+      background: #f5f5f5;
+    }
+    .quote {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      font-size: 18px;
+      line-height: 1.6;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    button {
+     
+      padding: 10px 24px;
+      border: none;
+      border-radius: 6px;
+      background: #4a90d9;
+      color: white;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .quotespan {
+      display: flex;
+      justify-content: center;
+      justify-items: center;
+    }
+    #from {
+      font-size: 14px;
+      color: #888;
+      height: 30px;
+    }
+  </style>
+</head>
+<body>
+    <span class="quotespan">
+  <div class="quote" id="quote">点击按钮，获取一句话...</div>
+  <button id="copy">复制</button>
+  </span>
+  <div  id="from"></div>
+  <button id="btn">换一句</button>
+
+  <script>
+    const copyBtn = document.getElementById('copy');
+    const quoteEl = document.getElementById('quote');
+    const fromEl = document.getElementById('from');
+    const btnEl = document.getElementById('btn');
+
+async function getQuote() {
+  try {
+    quoteEl.textContent = '加载中...';
+    fromEl.textContent = '';
+    const res = await fetch('https://v1.hitokoto.cn');
+    const data = await res.json();
+    quoteEl.textContent = data.hitokoto; 
+    fromEl.textContent = data.from;
+  } catch (err) {
+    quoteEl.textContent = '加载失败了，请检查网络';
+  }
+}
+
+btn.addEventListener('click', getQuote);
+getQuote();
+const copyQuote = () => {
+  const quote = quoteEl.textContent;
+  if (quote) {
+    navigator.clipboard.writeText(quote);
+    alert('已复制');
+  } else {
+    alert('请先获取一言');
+  }
+}
+
+
+copyBtn.addEventListener('click', copyQuote);
+
+
+  </script>
+</body>
+</html>

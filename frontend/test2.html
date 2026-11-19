@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的待办</title>
+    <style>
+  body {
+    font-family: "Microsoft YaHei", sans-serif;
+    max-width: 500px;
+    margin: 40px auto;
+    background-color: #f5f5f5;
+  }
+  input {
+    width: 300px;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+  button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    background-color: #4a90d9;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  button:hover {
+    background-color: #357abd;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+  }
+  li {
+    background: white;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+</style>
+
+</head>
+<body>
+    <input type="text" id="todoInput" placeholder="请输入待办事项">
+    <button id="addBtn">添加</button>
+    <button id="clearBtn">清除</button>
+   
+    <ul id="todoList"></ul>
+
+   <script>
+  const todoInput = document.getElementById('todoInput');
+  const addBtn    = document.getElementById('addBtn');
+  const todoList  = document.getElementById('todoList');
+  const clearBtn  = document.getElementById('clearBtn');
+
+  // ① 读本地数据
+  // 兼容旧格式：你之前存的是 ["买菜"]，现在要 [{ text:'买菜', done:false }]
+  // typeof t === 'string' → 是老数据就转成对象，不是就原样保留
+  let todos = JSON.parse(localStorage.getItem('todos')) || [];
+  todos = todos.map(function (t) {
+    return typeof t === 'string' ? { text: t, done: false } : t;
+  });
+
+  function save() {
+    localStorage.setItem('todos', JSON.stringify(todos));
+  }
+
+  // ③ 画页面
+  function render() {
+    todoList.innerHTML = todos.map(function (item, i) {
+      // item.done 为 true → 文字加删除线；为 false → 不划线
+      const line    = item.done ? 'line-through' : 'none';
+      // 已完成 → 复选框默认勾上
+      const checked = item.done ? 'checked' : '';
+      // data-check 记下标（切换完成用），data-index 记下标（删除用）
+      return `<li>
+        <span style="text-decoration:${line}">
+          <input type="checkbox" data-check="${i}" ${checked}> ${item.text}
+        </span>
+        <button data-index="${i}">删除</button>
+      </li>`;
+    }).join('');
+  }
+
+  // ④ 添加：注意现在 push 的是一个对象，不是字符串
+  function addTodo() {
+    const text = todoInput.value.trim();
+    if (text === '') { alert('请输入待办事项'); return; }
+    todos.push({ text: text, done: false });
+    save();
+    todoInput.value = '';
+    render();
+  }
+
+  addBtn.addEventListener('click', addTodo);
+
+  todoInput.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter') { event.preventDefault(); addTodo(); }
+  });
+
+  // ⑤ 一个监听器管两件事：删除按钮 / 勾选框
+  todoList.addEventListener('click', function (event) {
+    if (event.target.tagName === 'BUTTON') {
+      todos.splice(event.target.dataset.index, 1);
+      save(); render();
+      return;  // 处理完立刻返回，别掉进下面的分支
+    }
+    if (event.target.tagName === 'INPUT') {
+      const i = event.target.dataset.check;
+      todos[i].done = !todos[i].done;  // ! 取反：true 变 false，false 变 true
+      save(); render();
+    }
+  });
+
+  // ⑥ 清空
+  clearBtn.addEventListener('click', function () {
+    if (!confirm('确定清空所有待办？')) return;
+    todos = [];
+    save(); render();
+  });
+
+  render();
+</script>
+
+</body>
+</html>

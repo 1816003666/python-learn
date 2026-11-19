@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" id="inp">
+    <button id="btn">添加</button>
+    <ul id="list"></ul>
+
+    <script>
+        const inp = document.getElementById("inp")
+        const btn = document.getElementById("btn")
+        const list = document.getElementById("list")
+
+        let todos = JSON.parse(localStorage.getItem('mini2')) || [];
+
+        function save() {
+            localStorage.setItem('mini2', JSON.stringify(todos));
+        }
+        function render() {
+            list.innerHTML = todos.map(function (item, i) {
+                return `<li>
+                         <input type="checkbox" data-i="${i}" ${item.done ? 'checked' : ''}>
+                         <span>${item.text}</span>
+                         <button data-i="${i}">删</button>
+                        </li>`;
+            }).join('');
+        }
+
+        // function render(){
+        //     list.innerHTML = todos.map(function (item){
+        //         return `<li>${item}</li>`
+        //     }).join('');
+        // }
+
+        btn.addEventListener('click', function () {
+            // const text = inp.value;
+            // const li = document.createElement('li');
+            // li.textContent = text;
+            // list.prepend(li)
+
+            if (inp.value === '') return;
+            todos.push({ text: inp.value, done: false });
+            save();
+            inp.value = '';
+            render()
+
+        })
+        render()
+    </script>
+</body>
+
+</html>
