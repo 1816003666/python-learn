@@ -22,6 +22,8 @@ cfg = load_env(os.path.join(BASE_DIR, ".env"))
 API_KEY = cfg.get("API_KEY", "")
 BASE_URL = cfg.get("BASE_URL", "https://api.deepseek.com")
 MODEL = cfg.get("MODEL", "deepseek-chat")
+# 人设：.env 里没写就用默认值
+SYSTEM_PROMPT = cfg.get("SYSTEM_PROMPT", "你是一个简洁的助手，每次回答不超过两句话")
 
 if not API_KEY:
     print("❌ 还没填 API Key")
@@ -33,7 +35,7 @@ client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
 
 # ---------- 第 3 步：多轮对话 ----------
 messages = [
-    {"role": "system", "content": "你是一个简洁的助手，每次回答不超过两句话"},
+    {"role": "system", "content": SYSTEM_PROMPT},
 ]
 
 print(f"🤖 已连接（模型：{MODEL}），输入 退出 结束")
