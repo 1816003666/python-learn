@@ -1,4 +1,5 @@
 import os
+import json
 from openai import OpenAI
 
 # ---------- 第 1 步：从 .env 读取配置 ----------
@@ -32,10 +33,39 @@ if not API_KEY:
 
 # ---------- 第 2 步：创建客户端 ----------
 client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
+#----数据函数————————
+TODO_FILE = os.path.join(BASE_DIR,"todo.json")
+
+def load_todos():
+    if os.path.exists(TODO_FILE):
+        with open(TODO_FILE,"r",encoding="utf-8") as f:
+           return json.load(f)
+    return []
+
+def list_todos():
+    todos = load_todos()
+    if not todos:
+        return "当前没有待办事项"
+    lines = []
+    for i,t in enumerate(todos,1):
+        mark = "✅" if t["done"] else "❌"
+        lines.append(f"{i} {mark} {t['text']}")
+    return "\n".join(lines)
 
 # ---------- 第 3 步：多轮对话 ----------
 messages = [
     {"role": "system", "content": SYSTEM_PROMPT},
+]
+
+tools = [
+    {
+        "type": "function",
+        "function":{
+            "name":"list_todos",
+            "description":"查看当前所有的待办事项",
+            "parameters": {"type": "object", "properties": {}},
+        }
+    }
 ]
 
 print(f"🤖 已连接（模型：{MODEL}），输入 退出 结束")
@@ -50,9 +80,39 @@ while True:
     response = client.chat.completions.create(
         model=MODEL,
         messages=messages,
+        tools=tools,
     )
 
-    reply = response.choices[0].message.content
-    print("AI：", reply)
+    msg = response.choices[0].message
+    print("--- 模型返回的 tool_calls ---")
+    print(msg.tool_calls)
+    if msg.tool_calls:
+        for call in msg.tool_calls:
+            print("它想调用：", call.function.name)
+            print("参数是：", call.function.arguments)
 
-    messages.append({"role": "assistant", "content": reply})
+            result = list_todos()
+            print("我执行后拿到：")
+            print(result)
+    print("--- 模型返回的 content ---")
+    print(msg.content)
+
+        # 模型要求调工具 → 执行后要把工单 + 结果一起存回历史
+    if msg.tool_calls:
+        messages.append(msg.model_dump(exclude_none=True))
+
+        for call in msg.tool_calls:
+            messages.append({
+                "role": "tool",
+                "tool_call_id": call.id,
+                "content": list_todos(),
+            })
+
+        # 第 2 次请求：结果都交回去了，让模型给人话总结
+        response = client.chat.completions.create(
+            model=MODEL, messages=messages, tools=tools
+        )
+        msg = response.choices[0].message
+
+    print("AI：", msg.content or "（模型没返回文字）")
+    messages.append({"role": "assistant", "content": msg.content or ""})
